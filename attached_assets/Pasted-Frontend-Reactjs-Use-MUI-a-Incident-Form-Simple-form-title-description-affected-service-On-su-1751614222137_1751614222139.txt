@@ -1,0 +1,95 @@
+Frontend Reactjs Use MUI
+a. Incident Form
+Simple form (title, description, affected_service).
+
+On submit: POST to /incidents, handle loading/error states.
+Request URL: http://localhost:8088/v1/incidents
+Body: {
+    "title": "Server is down",
+    "description": "The main web server is not responding to pings.",
+    "affected_service": "Web Server"
+}
+response: 
+{
+    "data": {
+        "ID": 3,
+        "Title": "Server is down",
+        "Description": "The main web server is not responding to pings.",
+        "AffectedService": "Web Server",
+        "RequestStatus": "PENDING",
+        "AIModel": "OPENAI",
+        "AISeverity": "",
+        "AICategory": "",
+        "CreatedAt": "2025-07-04T12:41:00.824+05:30",
+        "UpdatedAt": "2025-07-04T12:41:00.824+05:30"
+    }
+}
+
+b. List View
+Fetch /incidents.
+GET API CALL http://localhost:8088/v1/incidents
+
+Response
+
+{
+    "data": [
+        {
+            "ID": 1,
+            "Title": "Server is down",
+            "Description": "The main web server is not responding to pings.",
+            "AffectedService": "Web Server",
+            "RequestStatus": "COMPLETED",
+            "AIModel": "OPENAI",
+            "AISeverity": "High",
+            "AICategory": "Network",
+            "CreatedAt": "2025-07-04T12:40:14.545+05:30",
+            "UpdatedAt": "2025-07-04T12:40:21.06+05:30"
+        },
+        {
+            "ID": 2,
+            "Title": "Server is down",
+            "Description": "The main web server is not responding to pings.",
+            "AffectedService": "Web Server",
+            "RequestStatus": "COMPLETED",
+            "AIModel": "OPENAI",
+            "AISeverity": "High",
+            "AICategory": "Network",
+            "CreatedAt": "2025-07-04T12:40:52.862+05:30",
+            "UpdatedAt": "2025-07-04T12:40:59.569+05:30"
+        },
+        {
+            "ID": 3,
+            "Title": "Server is down",
+            "Description": "The main web server is not responding to pings.",
+            "AffectedService": "Web Server",
+            "RequestStatus": "COMPLETED",
+            "AIModel": "OPENAI",
+            "AISeverity": "High",
+            "AICategory": "Network",
+            "CreatedAt": "2025-07-04T12:41:00.824+05:30",
+            "UpdatedAt": "2025-07-04T12:41:10.411+05:30"
+        }
+    ]
+}
+
+
+Display each incident with AI severity/category.
+
+Color-code rows/cards by ai_severity (e.g., red for Critical).
+
+
+
+c. Detail View
+Show full details got using List View response
+
+
+d. Tests
+Unit test form component – input values, submission behavior.
+
+Integration / E2E tests (Cypress/Playwright):
+
+Submit an incident via UI.
+
+Assert it appears in the list with correct severity/category.
+
+Navigate to detail page and verify details.
